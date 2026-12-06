@@ -100,8 +100,14 @@ section{padding:0 0 120px}
 .tile.violet{background:#171534;border-color:rgba(139,124,255,.35)}
 .tile.teal{background:#0F2A27;border-color:rgba(94,234,212,.3)}
 .tile.teal:hover{border-color:var(--teal)}
+.tile.blue{background:#0F1C36;border-color:rgba(80,160,255,.35)}
+.tile.blue:hover{border-color:#50A0FF}
+.tile.wide{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;align-items:flex-end;min-height:240px}
+.tile.wide>div:first-child{flex:1 1 420px;min-width:0}
+.tile.wide .foot{flex:0 1 300px;flex-direction:column;align-items:flex-start;gap:16px}
 .icon{position:relative;display:grid;place-items:center;width:68px;height:68px;border-radius:18px;overflow:hidden;background:var(--card2)}
 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.icon.has-img svg{display:none}
 .tile h3{margin:24px 0 10px;font-size:26px;font-weight:600;letter-spacing:-.02em}
 .w7 h3{font-size:30px}
 .tile p{margin:0;max-width:470px;color:#B4B9C9;font-size:16px}
@@ -195,7 +201,7 @@ footer p{margin:0;font:400 12px 'JetBrains Mono',monospace;color:var(--dim)}
   brand: <span class="s">"daironapps"</span>,
   engine: <span class="s">"Unity"</span>,
   languages: [<span class="s">"C#"</span>, <span class="s">"Java"</span>],
-  apps: <span class="n">4</span>
+  apps: <span class="n">5</span>
 }</pre>
     </div>
   </div>
@@ -252,6 +258,21 @@ footer p{margin:0;font:400 12px 'JetBrains Mono',monospace;color:var(--dim)}
         </div>
         <div class="foot">
           <span class="tags"><span>Android</span><span data-i18n="rp.tag1">Audio</span><span data-i18n="rp.tag2">Voz</span></span>
+          <span class="play">Google Play ↗</span>
+        </div>
+      </a>
+
+      <a class="tile wide blue reveal" href="https://play.google.com/store/apps/details?id=com.daironapps.image_to_text" target="_blank" rel="noopener">
+        <div>
+          <span class="icon">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FBBF77" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><path d="M8 9h8M8 12h8M8 15h5"/></svg>
+            <img src="icons/image-to-text.webp" alt="" width="192" height="192" loading="lazy" decoding="async">
+          </span>
+          <h3 data-i18n="it.title">Imagen a Texto</h3>
+          <p data-i18n="it.desc">Convierte fotos en texto que puedes editar, copiar y compartir. Elige una imagen o toma una foto, marca los bloques de texto que quieras y obtén el resultado en segundos. También escanea códigos QR. El reconocimiento se hace en tu dispositivo, sin cuentas.</p>
+        </div>
+        <div class="foot">
+          <span class="tags"><span>Android</span><span>OCR</span><span>QR</span></span>
           <span class="play">Google Play ↗</span>
         </div>
       </a>
@@ -313,6 +334,8 @@ footer p{margin:0;font:400 12px 'JetBrains Mono',monospace;color:var(--dim)}
     'lg.desc':'Mastermind-style deduction puzzle with an alchemy theme, a cosmetics shop and localization in three languages.','lg.tag':'Puzzle',
     'cd.desc':'Utility to quickly count and total banknotes and coins, built for everyday use.','cd.tag':'Utility',
     'rp.desc':'Audio-only music player for the files already on your phone. Voice control, library, equalizer and offline sharing via QR code. No accounts or sign-ups.','rp.tag1':'Audio','rp.tag2':'Voice',
+    'it.title':'Image to Text',
+    'it.desc':'Turn photos into text you can edit, copy and share. Pick an image or take a photo, select the text blocks you want and get the result in seconds. Also scans QR codes. Text recognition runs on your device, no accounts.',
     'about.label':'02 — Profile','about.title':'About me','about.h3':'Code with purpose',
     'about.p':"I'm <strong>Dairon Vilaú Santalla</strong>, a <strong>Computer Engineering</strong> student at the University of Pinar del Río, Cuba, and an indie developer under the <strong>daironapps</strong> brand. I combine formal systems studies with hands-on development of games and tools.",
     'stack.lang':'Languages','stack.eng':'Engines & frameworks','stack.tools':'Tools',
@@ -344,6 +367,8 @@ footer p{margin:0;font:400 12px 'JetBrains Mono',monospace;color:var(--dim)}
   /* ---------- Iconos: si falta la imagen, se quita ---------- */
   document.querySelectorAll('.icon img').forEach(function(img){
     img.addEventListener('error', function(){ img.remove(); });
+    img.addEventListener('load', function(){ img.parentNode.classList.add('has-img'); });
+    if(img.complete && img.naturalWidth > 0){ img.parentNode.classList.add('has-img'); }
   });
 
   /* ---------- Reveal y menú activo ---------- */
